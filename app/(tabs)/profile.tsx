@@ -17,7 +17,8 @@ import {
   LogOut, 
   Settings, 
   Shield, 
-  User
+  User,
+  LayoutDashboard
 } from 'lucide-react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as Haptics from 'expo-haptics';
@@ -137,6 +138,12 @@ export default function ProfileScreen() {
       
       <Card style={styles.card}>
         <Text style={styles.sectionTitle}>Account</Text>
+        
+        {user?.isAdmin && renderMenuItem(
+          <LayoutDashboard size={20} color={colors.primary} style={styles.menuIcon} />,
+          "Admin Dashboard",
+          () => router.push('/admin')
+        )}
         
         {renderMenuItem(
           <User size={20} color={colors.primary} style={styles.menuIcon} />,

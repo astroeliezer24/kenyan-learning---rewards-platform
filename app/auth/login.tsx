@@ -7,7 +7,8 @@ import {
   Image, 
   KeyboardAvoidingView, 
   Platform,
-  ScrollView
+  ScrollView,
+  Alert
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/store/authStore';
@@ -58,6 +59,52 @@ export default function LoginScreen() {
     if (validateForm()) {
       await login(email, password);
     }
+  };
+  
+  const loginAsAdmin = () => {
+    setEmail('admin@example.com');
+    setPassword('admin123');
+    
+    // Show demo credentials alert
+    Alert.alert(
+      "Demo Admin Account",
+      "Email: admin@example.com\nPassword: admin123",
+      [
+        {
+          text: "Login as Admin",
+          onPress: async () => {
+            await login('admin@example.com', 'admin123');
+          }
+        },
+        {
+          text: "Cancel",
+          style: "cancel"
+        }
+      ]
+    );
+  };
+  
+  const loginAsUser = () => {
+    setEmail('user@example.com');
+    setPassword('user123');
+    
+    // Show demo credentials alert
+    Alert.alert(
+      "Demo User Account",
+      "Email: user@example.com\nPassword: user123",
+      [
+        {
+          text: "Login as User",
+          onPress: async () => {
+            await login('user@example.com', 'user123');
+          }
+        },
+        {
+          text: "Cancel",
+          style: "cancel"
+        }
+      ]
+    );
   };
   
   return (
@@ -123,6 +170,25 @@ export default function LoginScreen() {
             <TouchableOpacity onPress={() => router.push('/auth/register')}>
               <Text style={styles.registerLink}>Sign Up</Text>
             </TouchableOpacity>
+          </View>
+          
+          <View style={styles.demoContainer}>
+            <Text style={styles.demoTitle}>Demo Accounts</Text>
+            <View style={styles.demoButtons}>
+              <TouchableOpacity 
+                style={[styles.demoButton, styles.adminButton]}
+                onPress={loginAsAdmin}
+              >
+                <Text style={styles.demoButtonText}>Admin Demo</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                style={[styles.demoButton, styles.userButton]}
+                onPress={loginAsUser}
+              >
+                <Text style={styles.demoButtonText}>User Demo</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -200,6 +266,43 @@ const styles = StyleSheet.create({
   },
   registerLink: {
     color: colors.primary,
+    fontWeight: 'bold',
+  },
+  demoContainer: {
+    marginTop: theme.spacing.xl,
+    padding: theme.spacing.md,
+    backgroundColor: colors.card,
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderStyle: 'dashed',
+  },
+  demoTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.text,
+    textAlign: 'center',
+    marginBottom: theme.spacing.sm,
+  },
+  demoButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  demoButton: {
+    flex: 1,
+    paddingVertical: theme.spacing.sm,
+    borderRadius: theme.borderRadius.md,
+    alignItems: 'center',
+    marginHorizontal: 4,
+  },
+  adminButton: {
+    backgroundColor: colors.adminPrimary,
+  },
+  userButton: {
+    backgroundColor: colors.primary,
+  },
+  demoButtonText: {
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 });

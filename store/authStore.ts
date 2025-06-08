@@ -25,7 +25,27 @@ const mockLogin = async (email: string, password: string) => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 1000));
   
-  // Mock user data
+  // Check if admin login
+  if (email === "admin@example.com" && password === "admin123") {
+    return {
+      user: {
+        id: "admin-001",
+        name: "Admin User",
+        email: email,
+        phone: "+254745678901",
+        level: 5,
+        points: 1000,
+        referralCode: "ADMIN001",
+        isAdmin: true,
+        balance: 0,
+        completedLessons: [],
+        createdAt: new Date().toISOString(),
+      },
+      token: "mock-admin-jwt-token"
+    };
+  }
+  
+  // Regular user login
   return {
     user: {
       id: "user-123",
@@ -35,7 +55,7 @@ const mockLogin = async (email: string, password: string) => {
       level: 1,
       points: 0,
       referralCode: "JOHN123",
-      isAdmin: email === "admin@example.com",
+      isAdmin: false,
       balance: 0,
       completedLessons: [],
       createdAt: new Date().toISOString(),
