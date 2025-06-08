@@ -34,6 +34,13 @@ const mockStats = {
   weeklyGrowth: 14,
 };
 
+interface AdminMenuItemProps {
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  onPress: () => void;
+}
+
 export default function AdminDashboard() {
   const router = useRouter();
   const { user } = useAuthStore();
@@ -74,7 +81,7 @@ export default function AdminDashboard() {
     );
   }
   
-  const AdminMenuItem = ({ icon, title, subtitle, onPress }) => (
+  const AdminMenuItem: React.FC<AdminMenuItemProps> = ({ icon, title, subtitle, onPress }) => (
     <TouchableOpacity 
       style={styles.menuItem}
       onPress={onPress}

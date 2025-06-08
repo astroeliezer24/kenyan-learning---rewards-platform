@@ -79,7 +79,7 @@ export default function ManageReferrals() {
   const handlePayCommission = (referral: Referral) => {
     // Update the referral status
     const updatedReferrals = referrals.map(ref => 
-      ref.id === referral.id ? { ...ref, status: 'paid' } : ref
+      ref.id === referral.id ? { ...ref, status: 'paid' as const } : ref
     );
     setReferrals(updatedReferrals);
     

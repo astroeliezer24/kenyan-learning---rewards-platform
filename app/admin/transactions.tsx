@@ -83,7 +83,7 @@ export default function ManageTransactions() {
   const handleApprovePayment = (transaction: Transaction) => {
     // Update the transaction status
     const updatedTransactions = transactions.map(tx => 
-      tx.id === transaction.id ? { ...tx, status: 'completed' } : tx
+      tx.id === transaction.id ? { ...tx, status: 'completed' as const } : tx
     );
     setTransactions(updatedTransactions);
     setPendingPayouts(updatedTransactions.filter(tx => 

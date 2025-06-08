@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { Referral } from '@/types';
 import { useAuthStore } from './authStore';
+import { Platform, Share } from 'react-native';
 
 type ReferralState = {
   referrals: Referral[];
@@ -62,6 +63,14 @@ export const useReferralStore = create<ReferralState>((set, get) => ({
     const referralLink = `https://influencehub.com/register?ref=${user.referralCode}`;
     console.log("Sharing referral link:", referralLink);
     
-    // Don't return anything to match the Promise<void> type
+    if (Platform.OS !== 'web') {
+      try {
+        await Share.share({
+          message: `Join InfluenceHub using my referral code: ${user.referralCode}. Sign up here: ${referralLink}`,
+        });
+      } catch (error) {
+        console.error("Error sharing:", error);
+      }
+    }
   },
 }));

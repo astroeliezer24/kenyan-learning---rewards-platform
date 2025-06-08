@@ -77,7 +77,7 @@ export default function ImageApprovals() {
   const handleApproveImage = (image: UserImage) => {
     // Update the image status
     const updatedImages = images.map(img => 
-      img.id === image.id ? { ...img, status: 'approved' } : img
+      img.id === image.id ? { ...img, status: 'approved' as const } : img
     );
     setImages(updatedImages);
     setPendingImages(updatedImages.filter(img => img.status === 'pending'));
@@ -88,7 +88,7 @@ export default function ImageApprovals() {
   const handleRejectImage = (image: UserImage) => {
     // Update the image status
     const updatedImages = images.map(img => 
-      img.id === image.id ? { ...img, status: 'rejected' } : img
+      img.id === image.id ? { ...img, status: 'rejected' as const } : img
     );
     setImages(updatedImages);
     setPendingImages(updatedImages.filter(img => img.status === 'pending'));
